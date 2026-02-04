@@ -26,54 +26,22 @@ powershell# Create empty array
 $loginoutsTable = @()
 
 # Get event logs from last 14 days
-$startDate = (Get-Date).AddDays(-14)
-$events = Get-EventLog -LogName System -Source Microsoft-Windows-Winlogon -After $startDate |
-    Where-Object { $_.InstanceID -in 7001, 7002 }
+Get-EventLog -LogName System -Source Microsoft-Windows-Winlogon
 
 # Loop through each event
-foreach ($event in $events) {
-    # Determine event type
-    if ($event.InstanceID -eq 7001) {
-        $eventType = "Logon"
-    } else {
-        $eventType = "Logoff"
-    }
-    
-    # Get user from ReplacementStrings
-    $user = $event.ReplacementStrings[1]
-    
-    # Create custom object
-    $customObject = [PSCustomObject]@{
-        Time  = $event.TimeGenerated
-        Id    = $event.InstanceID
-        Event = $eventType
-        User  = $user
-    }
-    
-    # Add to array
-    $loginoutsTable += $customObject
-}
-
 # Display results
-$loginoutsTable
-B) Event Logs for Last 14 Days
-powershell$startDate = (Get-Date).AddDays(-14)
-Get-EventLog -LogName System -Source Microsoft-Windows-Winlogon -After $startDate
+<img width="602" height="180" alt="image" src="https://github.com/user-attachments/assets/7de56a08-8036-4a71-8bcd-9a47f62f9812" />
+
 
 Requirement 3: Translate User ID to Username
+
 Using System.Security.Principal.SecurityIdentifier
 The ReplacementStrings array contains a SID (Security Identifier) that needs to be translated to a readable username.
 powershell# Get SID from event
 $sid = $event.ReplacementStrings[1]
 
-# Create SecurityIdentifier object
-$objSID = New-Object System.Security.Principal.SecurityIdentifier($sid)
+<img width="778" height="486" alt="image" src="https://github.com/user-attachments/assets/82a6674c-07f7-49b9-8f57-73c55cd743f8" />
 
-# Translate to username
-$username = $objSID.Translate([System.Security.Principal.NTAccount]).Value
-Complete Loop with SID Translation
-powershell# Create empty array
-$loginoutsTable = @()
 
 # Get event logs from last 14 days
 $startDate = (Get-Date).AddDays(-14)
